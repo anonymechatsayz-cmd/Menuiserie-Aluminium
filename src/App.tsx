@@ -4,11 +4,25 @@ import {
   MoveUpRight, Quote, Frame, Blinds, Sun, Home, CheckCircle2, Mail, LayoutTemplate, X
 } from 'lucide-react';
 
+const LogoIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    {/* Cadre principal - Solidité et structure */}
+    <path d="M5 10C5 7.23858 7.23858 5 10 5H30C32.7614 5 35 7.23858 35 10V30C35 32.7614 32.7614 35 30 35H10C7.23858 35 5 32.7614 5 30V10Z" stroke="currentColor" strokeWidth="2.5"/>
+    
+    {/* Sectionnement asymétrique - Rappel des profilés et baies coulissantes */}
+    <path d="M16 5V35" stroke="currentColor" strokeWidth="2.5" />
+    <path d="M16 19H35" stroke="currentColor" strokeWidth="2.5" />
+    
+    {/* Détail finition / Poignée ou reflet - La touche Premium */}
+    <rect x="22" y="25" width="8" height="4" fill="currentColor" rx="1" />
+  </svg>
+);
+
 export default function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-bg-neutral font-sans selection:bg-primary selection:text-white pb-20 md:pb-0">
+    <div className="min-h-screen bg-bg-neutral font-sans selection:bg-primary selection:text-white">
       {/* Header (TopBar + Main Nav) */}
       <header className="absolute top-0 w-full z-50 drop-shadow-md">
         
@@ -32,15 +46,18 @@ export default function App() {
         </div>
 
         {/* Main Nav */}
-        <div className="bg-white text-dark px-6 lg:px-12 py-4 flex justify-between items-center shadow-sm">
+        <div className="bg-white text-dark px-4 md:px-6 lg:px-12 py-3 md:py-4 flex justify-between items-center shadow-sm">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
-              <Wrench className="w-7 h-7" />
+            <div className="w-[44px] h-[44px] md:w-[50px] md:h-[50px] bg-gradient-to-br from-primary to-primary-hover text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 transform transition-transform hover:scale-105">
+              <LogoIcon className="w-7 h-7 md:w-8 md:h-8" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-serif font-bold text-dark leading-none">P.J.G.T Services</span>
-              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider hidden sm:block mt-1">
+            <div className="flex flex-col justify-center">
+              <div className="text-lg sm:text-xl md:text-2xl font-serif font-black text-dark leading-none flex items-center gap-1.5 mt-0.5">
+                <span className="tracking-tighter">P.J.G.T</span>
+                <span className="text-primary font-medium text-[0.8em]">Services</span>
+              </div>
+              <span className="text-[9px] md:text-[10px] text-slate-400 font-bold uppercase tracking-[0.15em] hidden sm:block mt-1">
                 Menuiserie Aluminium
               </span>
             </div>
@@ -80,69 +97,12 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Nav Overlay */}
-        <div 
-          className={`fixed inset-0 bg-dark/80 backdrop-blur-sm z-[100] transition-opacity duration-300 xl:hidden ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {/* Drawer */}
-          <div 
-            className={`absolute top-0 right-0 w-[80%] max-w-sm h-full bg-white shadow-2xl transition-transform duration-300 flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
-            onClick={e => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-center p-6 border-b border-slate-100">
-              <span className="font-serif font-bold text-lg text-primary">Menu</span>
-              <button 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 -mr-2 text-slate-500 hover:text-dark hover:bg-slate-50 rounded-md transition-colors"
-                aria-label="Fermer le menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-            
-            <nav className="flex flex-col py-4 px-6 gap-2 overflow-y-auto">
-              {[
-                { name: 'Accueil', href: '#' },
-                { name: 'Services', href: '#services' },
-                { name: 'Réalisations', href: '#realisations' },
-                { name: 'À propos', href: '#about' },
-                { name: 'Contact', href: '#contact' },
-              ].map((item, idx) => (
-                <a 
-                  key={idx} 
-                  href={item.href} 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-3 text-lg font-medium text-dark border-b border-slate-50 hover:text-primary transition-colors"
-                >
-                  {item.name}
-                </a>
-              ))}
-              
-              <div className="mt-8 flex flex-col gap-4">
-                <a 
-                  href="tel:0618235515" 
-                  className="flex items-center justify-center gap-2 text-primary bg-primary/10 hover:bg-primary/20 font-bold py-4 rounded-lg transition-colors border border-primary/10"
-                >
-                  <Phone className="w-5 h-5" />
-                  06 18 23 55 15
-                </a>
-                <a 
-                  href="#devis" 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex justify-center items-center gap-2 bg-accent hover:bg-accent-hover text-dark font-bold py-4 rounded-lg transition-transform transform hover:-translate-y-0.5 shadow-md"
-                >
-                   DEVIS GRATUIT <ArrowRight className="w-4 h-4 ml-1" />
-                </a>
-              </div>
-            </nav>
-          </div>
-        </div>
+
       </header>
 
       {/* Hero Section */}
       <main id="main-content">
-        <section className="relative pt-32 pb-48 lg:pt-48 lg:pb-64 px-6 lg:px-12 flex items-center justify-center min-h-[90vh]">
+        <section className="relative pt-32 pb-40 md:pt-40 md:pb-52 lg:pt-48 lg:pb-56 px-4 md:px-6 lg:px-12 flex items-center justify-center min-h-[90vh] md:min-h-screen">
           {/* Background Image with Overlay */}
           <div className="absolute inset-0 z-0">
             <img 
@@ -161,25 +121,30 @@ export default function App() {
           <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
             
             {/* Social Proof Badge */}
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full mb-8 shadow-lg">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full mb-6 sm:mb-8 shadow-lg">
               <div className="flex text-accent">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
+                  <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
                 ))}
               </div>
-              <span className="text-white text-sm font-medium">
+              <span className="text-white text-xs sm:text-sm font-medium hidden sm:inline">
                 5.0/5 sur Google Maps · 6 avis certifiés
               </span>
             </div>
 
             {/* Main Headlines */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-lg">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-black text-white mb-5 md:mb-6 leading-tight drop-shadow-lg px-2 text-balance">
               Solutions Premium en Menuiserie Aluminium
             </h1>
             
-            <p className="text-lg md:text-xl text-slate-200 mb-10 max-w-[65ch] leading-relaxed drop-shadow-md">
-              Sublimez et protégez votre habitat avec des installations durables et sur-mesure. Expertise reconnue à Savigny-sur-Orge et dans toute l'Essonne.
-            </p>
+            <div className="text-base sm:text-lg md:text-xl text-slate-200 mb-8 md:mb-10 max-w-[65ch] px-4 space-y-2 sm:space-y-3 drop-shadow-md">
+              <p className="leading-relaxed text-balance">
+                Sublimez et protégez votre habitat avec des installations durables et <span className="whitespace-nowrap">sur-mesure.</span>
+              </p>
+              <p className="hidden sm:block text-lg md:text-xl font-medium text-white transition-colors text-balance">
+                Expertise reconnue à Savigny-sur-Orge et dans toute l'Essonne.
+              </p>
+            </div>
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
@@ -208,7 +173,7 @@ export default function App() {
         </section>
 
         {/* Feature Cards (Overlapping Hero) */}
-        <section className="relative z-20 px-6 lg:px-12 -mt-24 max-w-7xl mx-auto">
+        <section className="relative z-20 px-4 md:px-6 lg:px-12 -mt-16 md:-mt-24 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             <div className="bg-white rounded-xl p-8 shadow-[0_8px_40px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col items-center text-center transform transition-transform hover:-translate-y-1">
@@ -239,13 +204,13 @@ export default function App() {
         </section>
 
         {/* About Section */}
-        <section id="about" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
+        <section id="about" className="py-16 lg:py-24 px-4 md:px-6 lg:px-12 max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
             <div className="w-full lg:w-1/2 relative">
               <img 
                 src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=75&fm=webp" 
                 alt="Installation de véranda en aluminium par notre équipe" 
-                className="rounded-2xl shadow-xl w-full object-cover h-[500px]"
+                className="rounded-2xl shadow-xl w-full object-cover h-[350px] sm:h-[400px] lg:h-[500px]"
                 width="800" height="500"
               />
               <div className="absolute -bottom-8 -right-8 bg-white p-6 rounded-xl shadow-xl hidden md:flex items-center gap-4">
@@ -288,9 +253,9 @@ export default function App() {
         </section>
 
         {/* Services Section */}
-        <section id="services" className="py-24 px-6 lg:px-12 bg-white">
+        <section id="services" className="py-16 lg:py-24 px-4 md:px-6 lg:px-12 bg-white">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12 sm:mb-16">
               <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Ce Que Nous Proposons</span>
               <h2 className="text-3xl md:text-4xl font-serif font-bold text-dark">
                 Nos Meilleurs Services Pour Vous
@@ -325,13 +290,13 @@ export default function App() {
         <section id="devis" className="bg-primary text-white">
           <div className="flex flex-col lg:flex-row">
             {/* Form side */}
-            <div className="w-full lg:w-1/2 p-8 lg:p-16 xl:p-24 flex justify-center lg:justify-end">
+            <div className="w-full lg:w-1/2 p-6 sm:p-10 md:p-12 lg:p-16 xl:p-24 flex justify-center lg:justify-end">
               <div className="w-full max-w-lg">
                 <span className="text-accent font-bold tracking-wider uppercase text-sm mb-2 block">Estimation Rapide</span>
-                <h2 className="text-3xl md:text-4xl font-serif font-bold mb-8">
+                <h2 className="text-3xl md:text-4xl font-serif font-black mb-6 md:mb-8">
                   Demandez un Devis
                 </h2>
-                <p className="text-blue-100 mb-8">
+                <p className="text-blue-100 mb-8 sm:text-lg">
                   Obtenez un chiffrage précis pour votre projet. Remplissez le formulaire ci-dessous et notre équipe vous recontactera sous 24h.
                 </p>
                 
@@ -383,11 +348,11 @@ export default function App() {
             </div>
             
             {/* Image side */}
-            <div className="w-full lg:w-1/2 min-h-[400px] lg:min-h-full relative">
+            <div className="w-full lg:w-1/2 min-h-[350px] lg:min-h-full relative bg-primary/20">
               <img 
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=75&fm=webp" 
+                src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=75&fm=webp" 
                 alt="Véranda moderne en aluminium et baies coulissantes vue de l'extérieur" 
-                className="absolute inset-0 w-full h-full object-cover bg-primary/20"
+                className="absolute inset-0 w-full h-full object-cover"
                 width="1000" height="800"
               />
               <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-accent rounded-full border-8 border-white hidden lg:flex items-center justify-center shadow-xl z-10">
@@ -398,10 +363,10 @@ export default function App() {
         </section>
 
         {/* Testimonials */}
-        <section className="py-24 px-6 lg:px-12 bg-bg-neutral">
+        <section className="py-16 lg:py-24 px-4 md:px-6 lg:px-12 bg-bg-neutral">
           <div className="max-w-4xl mx-auto text-center">
             <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Avis Clients</span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-dark mb-16">
+            <h2 className="text-3xl md:text-4xl font-serif font-black text-dark mb-12 sm:mb-16">
               Ce Que Disent Nos Clients
             </h2>
             
@@ -437,11 +402,11 @@ export default function App() {
         </section>
 
         {/* Gallery */}
-        <section id="realisations" className="py-24 px-6 lg:px-12 bg-white">
+        <section id="realisations" className="py-16 lg:py-24 px-4 md:px-6 lg:px-12 bg-white">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12 sm:mb-16">
               <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Projets Récents</span>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-dark">
+              <h2 className="text-3xl md:text-4xl font-serif font-black text-dark">
                 Explorez Notre Galerie Photo
               </h2>
             </div>
@@ -470,19 +435,24 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer id="contact" className="bg-primary text-white pt-20 pb-8">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <footer id="contact" className="bg-primary text-white pt-16 md:pt-20 pb-8">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16">
             
             {/* Column 1: Info */}
             <div>
-              <div className="flex items-center gap-3 mb-6 block w-full justify-start text-white">
-                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center text-white">
-                  <Wrench className="w-7 h-7" />
+              <div className="flex items-center gap-3 mb-6 w-full justify-start text-white group cursor-default">
+                <div className="w-[50px] h-[50px] bg-white text-primary rounded-xl flex items-center justify-center shadow-lg shrink-0 transform transition-transform group-hover:scale-105">
+                  <LogoIcon className="w-8 h-8" />
                 </div>
-                <div className="flex flex-col text-left">
-                  <span className="text-xl font-serif font-bold leading-none">P.J.G.T Services</span>
-                  <span className="text-[10px] text-blue-200 font-bold uppercase tracking-wider mt-1">Menuiserie Aluminium</span>
+                <div className="flex flex-col text-left justify-center">
+                  <div className="text-xl font-serif font-black leading-none flex items-center gap-1.5 mt-0.5">
+                    <span className="tracking-tighter text-white">P.J.G.T</span>
+                    <span className="text-blue-200 font-medium text-[0.8em]">Services</span>
+                  </div>
+                  <span className="text-[10px] text-blue-200/80 font-bold uppercase tracking-[0.2em] mt-1">
+                    Menuiserie Aluminium
+                  </span>
                 </div>
               </div>
               <ul className="space-y-4 text-blue-100">
@@ -557,21 +527,81 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating Action Bar (Mobile Only) */}
-      <div className="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-4 z-50 md:hidden flex gap-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-        <a 
-          href="tel:0618235515" 
-          className="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover active:bg-primary-hover text-white font-bold py-3.5 px-4 rounded-lg transition-colors"
+      {/* Mobile Nav Overlay */}
+      <div 
+        className={`fixed inset-0 bg-dark/80 backdrop-blur-sm z-[200] transition-all duration-300 xl:hidden ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+        onClick={() => setIsMobileMenuOpen(false)}
+      >
+        {/* Drawer */}
+        <div 
+          className={`absolute top-0 right-0 w-[85%] sm:w-[380px] h-[100dvh] bg-white shadow-2xl transition-transform duration-300 flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          onClick={e => e.stopPropagation()}
         >
-          <Phone className="w-5 h-5" />
-          <span>Appeler</span>
-        </a>
-        <a 
-          href="#devis" 
-          className="flex-1 flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover active:bg-accent-hover text-dark font-bold py-3.5 px-4 rounded-lg transition-transform"
-        >
-          <span>Devis gratuit</span>
-        </a>
+          <div className="flex justify-between items-center p-6 border-b border-slate-100 bg-bg-neutral/50">
+            <div className="flex items-center gap-3">
+              <div className="w-[40px] h-[40px] bg-primary text-white rounded-lg flex items-center justify-center shadow-sm shrink-0">
+                <LogoIcon className="w-6 h-6" />
+              </div>
+              <span className="font-serif font-black text-xl text-dark tracking-tighter">P.J.G.T</span>
+            </div>
+            <button 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 -mr-2 text-slate-500 hover:text-dark hover:bg-slate-100 rounded-md transition-colors"
+              aria-label="Fermer le menu"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+          
+          <nav className="flex-1 flex flex-col py-6 px-6 gap-1 overflow-y-auto min-h-0">
+            {[
+              { name: 'Accueil', href: '#' },
+              { name: 'Services', href: '#services' },
+              { name: 'Réalisations', href: '#realisations' },
+              { name: 'À propos', href: '#about' },
+              { name: 'Contact', href: '#contact' },
+            ].map((item, idx) => (
+              <a 
+                key={idx} 
+                href={item.href} 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="py-3.5 text-lg font-medium text-slate-700 border-b border-slate-100 hover:text-primary transition-colors flex justify-between items-center group"
+              >
+                {item.name}
+                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors transform group-hover:translate-x-1" />
+              </a>
+            ))}
+            
+            <div className="mt-auto pt-8 flex flex-col gap-4">
+              <div className="mb-2">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 block">Nous contacter</span>
+                <a href="mailto:contact@pjgtservices.fr" className="text-sm font-medium text-slate-600 flex items-center gap-2.5 mb-3 hover:text-primary transition-colors">
+                  <Mail className="w-4 h-4 text-primary" />
+                  contact@pjgtservices.fr
+                </a>
+                <div className="text-sm font-medium text-slate-600 flex items-center gap-2.5">
+                  <Clock className="w-4 h-4 text-primary" />
+                  Ouvert jusqu'à 20h00
+                </div>
+              </div>
+
+              <a 
+                href="tel:0618235515" 
+                className="flex items-center justify-center gap-2 text-primary bg-primary/10 hover:bg-primary/20 font-bold py-4 rounded-lg transition-colors border border-primary/10"
+              >
+                <Phone className="w-5 h-5" />
+                06 18 23 55 15
+              </a>
+              <a 
+                href="#devis" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex justify-center items-center gap-2 bg-accent hover:bg-accent-hover text-dark font-bold py-4 rounded-lg transition-transform transform hover:-translate-y-0.5 shadow-md"
+              >
+                 DEVIS GRATUIT <ArrowRight className="w-4 h-4 ml-1" />
+              </a>
+            </div>
+          </nav>
+        </div>
       </div>
     </div>
   );
